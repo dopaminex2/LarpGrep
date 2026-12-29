@@ -1,237 +1,87 @@
-# Pictogrep
+# LarpGrep
 
-Pictogrep finds local pictures from a plain-language description and turns
-references into rough storyboards. Your pictures stay on your computer.
+Um fork pessoal do [Pictogrep](https://github.com/tiagohierath/pictogrep) para organizar e encontrar imagens numa biblioteca local.
 
-[Website](https://navylily.tv/pictogrep) · [Releases](https://github.com/tiagohierath/pictogrep/releases)
+Reuni aqui coisas que achei interessantes para o meu uso pessoal, no meu setup de desenho. É um projeto independente e experimental, não uma versão oficial do Pictogrep.
 
-## Windows
+## Telas
 
-1. Download
-   **[Pictogrep for Windows](https://github.com/tiagohierath/pictogrep/releases/latest/download/pictogrep-windows-x86_64-setup.exe)**.
-2. Double-click the installer.
-3. Open **Pictogrep** from the Start menu.
+As capturas abaixo foram feitas com uma biblioteca de demonstração vazia. Não incluem imagens pessoais nem conteúdo adulto; por isso, mostram a interface, não uma coleção preenchida.
 
-No terminal, Python, Git, or programming tools are required.
+| PC | Celular Android |
+| --- | --- |
+| ![Interface do LarpGrep no PC](larpgrep-desktop-empty-library.png) | ![Interface do LarpGrep no celular](larpgrep-mobile-empty-library.png) |
 
-## Linux
+## O que faz
 
-Download the archive for your computer:
+- Organiza imagens locais em biblioteca e pastas, com busca por nome e por significado visual.
+- Abre imagens num visualizador com imagens semelhantes e permite montar storyboards.
+- Inclui ferramentas de Pinterest e uma extensão para enviar imagens ou páginas compatíveis ao app do PC.
+- Traz uma interface web responsiva e um portal local para consultar a biblioteca, baixar imagens, enviar várias imagens e organizar coleções pelo celular.
 
-- **[Linux x86-64](https://github.com/tiagohierath/pictogrep/releases/latest/download/pictogrep-linux-x86_64.tar.gz)** — most Intel and AMD computers
-- **[Linux ARM64](https://github.com/tiagohierath/pictogrep/releases/latest/download/pictogrep-linux-arm64.tar.gz)** — ARM computers
+## Downloads
 
-Extract it and double-click the `pictogrep` file. The archive contains one
-standalone executable with no runtime dependencies.
+Os arquivos de teste estão na página de [releases do LarpGrep](https://github.com/dopaminex2/LarpGrep/releases). Esta primeira compilação é de prévia para Linux x86-64. **Ainda não há APK Android nem instalador para Windows.** No celular, o cliente atual é o portal no navegador Android.
 
-For a user-menu installation instead:
+## Instalar no Linux
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/tiagohierath/pictogrep/main/install.sh | sh
-```
+1. Baixe `larpgrep-linux-amd64.tar.gz` e `larpgrep-linux-amd64.tar.gz.sha256` na release.
+2. Na pasta dos downloads, confira o checksum:
 
-This installs the same executable into `~/.local/bin` and adds Pictogrep to the
-desktop applications menu. It does not need `sudo`.
+   ```bash
+   sha256sum -c larpgrep-linux-amd64.tar.gz.sha256
+   ```
 
-## First Run
+3. Extraia o app para uma pasta permanente e crie os atalhos:
 
-1. Click **Add pictures**.
-2. Choose images or a folder.
-3. Type what you remember into the search box.
+   ```bash
+   mkdir -p "$HOME/.local/opt/larpgrep"
+   tar -xzf larpgrep-linux-amd64.tar.gz -C "$HOME/.local/opt/larpgrep"
+   "$HOME/.local/opt/larpgrep/larpgrep-linux-amd64" install-desktop
+   ```
 
-After pictures are added, Pictogrep quietly prepares only the new or changed
-ones for local image search. The first indexing pass downloads the search model
-once; later passes reuse it and keep existing picture vectors untouched. Search
-becomes useful as soon as the first pictures are ready. Image analysis and
-searching happen locally; pictures are never uploaded.
+4. Abra **LarpGrep** no menu de aplicativos. O primeiro início pode baixar o modelo de busca por imagem; a busca por nome funciona sem ele.
 
-The browser AI runtime is bundled with Pictogrep from pinned, checksum-verified
-sources. Model files are fetched from a pinned Hugging Face revision.
-Pictogrep keeps the image/text embedding model behind a small internal contract;
-CLIP is the default backend today, while model identity and vector dimensions
-remain explicit so a future backend cannot silently mix incompatible vectors.
+Este pacote é para Linux x86-64 (a maioria dos PCs Intel e AMD). Mantenha o arquivo na pasta permanente porque os atalhos apontam para ele.
 
-Each picture is analyzed once and only reprocessed if the file changes. Its
-compact search vector is kept on disk and loaded into memory when Pictogrep
-starts. Repeated text searches are cached too, so they remain fast after closing
-and reopening the app.
+## Instalar a extensão do navegador
 
-The menu also opens the storyboard studio, where a reference can be redrawn,
-traced, annotated, and saved as a board.
+1. Baixe e extraia `LarpGrep-browser-extension-0.2.1.zip` para uma pasta permanente.
+2. Abra `chrome://extensions`, `brave://extensions`, `edge://extensions` ou `vivaldi://extensions`.
+3. Ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e selecione a pasta extraída.
+4. Deixe o LarpGrep aberto no PC. Clique com o botão direito numa imagem ou página compatível e escolha **Enviar para LarpGrep**.
 
-The **Wikimedia Commons** plugin adds an optional tab for browsing Commons
-images. It opens with a random selection and also supports text search. Enable
-or disable it from **Menu → Plugins**. Results link back to each Commons source
-page so licensing and attribution can be checked before using an image.
+## Usar no Android
 
-The optional **Sidebar** plugin provides a quick panel for collections and
-storyboards. Images can be dragged from the library onto a collection to add
-them to it.
+O Poco X7 Pro pode usar o portal no navegador, sem APK. O portal ainda precisa de HTTPS com certificado confiável para o endereço do PC; o QR não instala nem aprova certificados. Não encaminhe a porta do portal no roteador.
 
-The optional **Command palette** plugin opens with <kbd>Ctrl+K</kbd> (or
-<kbd>Command+K</kbd> on macOS). Its initial prototype searches local images by
-default and includes shortcuts to the library, folders, Settings, and the
-storyboard. Like every official plugin, it is disabled by default.
+1. Conecte o celular e o PC à mesma rede Wi-Fi.
+2. Configure o HTTPS no PC conforme [`docs/mobile-portal.md`](docs/mobile-portal.md). O certificado deve corresponder ao endereço usado e ser confiável pelo Android.
+3. No app do PC, abra **Abrir biblioteca no celular** e escolha **Gerar QR**.
+4. Leia o QR com a câmera do celular e abra o endereço no navegador. O QR é de uso único e expira em três minutos.
 
-The **Import from Pinterest** official plugin copies every downloadable image
-from a public Pinterest board into the local library. It can add images directly
-or organize them into a board folder, and exact duplicates can be skipped. It is
-enabled by default: open **Menu → Import from Pinterest**, paste a public board
-link, and choose **Download all**. You can turn it off or back on from
-**Menu → Official plugins**.
+No portal, dá para navegar e baixar imagens, criar ou renomear coleções, e enviar várias imagens do celular. **Encerrar acesso** no PC revoga a sessão.
 
-Release installations for Windows and Linux x86-64 include the pinned
-[`gallery-dl`](https://github.com/mikf/gallery-dl) helper. Arch and Nix packages
-provide it as a package dependency. Source builds and Linux ARM64 standalone
-archives use `gallery-dl` from `PATH` when available.
+## Extensão e cliente
 
-The **Folders** view mirrors indexed source folders and their nested subfolders.
-Click any level of the hierarchy to see the pictures inside it. The folder's
-**Canvas** action opens a free 2D workspace where pictures can be dragged into
-any arrangement; those positions save automatically without moving the files.
+O programa Go no PC mantém a biblioteca, os downloads, as pastas, a busca e os storyboards. A extensão do navegador tem opções de clique direito para mandar imagens e páginas ao LarpGrep local. O portal do celular é uma interface web pareada por QR; ele não é um aplicativo Android instalado.
 
-The untouched home view mixes the library into a fresh random selection each
-time it opens. Folder views and search results keep their meaningful order.
+## Rodar a partir do código
 
-Open a picture and scroll below it to see its tags and semantically similar
-pictures from the local index.
-
-## Updating and Removing
-
-Run the Linux installer again to update. Remove only the application with:
+Requer Go 1.25 ou mais recente:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/tiagohierath/pictogrep/main/install.sh | sh -s -- --uninstall
+go build -o larpgrep .
+./larpgrep web
 ```
 
-On Windows, use **Installed apps → Pictogrep → Uninstall**. Removing the
-application preserves the picture library and saved boards.
-
-## Local Data
-
-Pictogrep stores its own data separately from the executable:
-
-- Linux: `~/.local/share/pictogrep`
-- Windows: `%LOCALAPPDATA%\Pictogrep`
-
-Imported images are copied into `library`; folder membership is stored under
-`collections`; canvas coordinates stay under `data`; drawings are saved under
-`storyboards`.
-
-### Anonymous daily usage
-
-Desktop releases keep a random installation UUID and its creation date in
-`data/usage.json`, and send two kinds of event.
-
-- **The install, once.** The first time it can reach the network, Pictogrep
-  reports that this copy exists, carrying the date it was installed. This one is
-  sent whether or not you ever use the app, because the only thing it is for is
-  telling apart "nobody installed it" from "people installed it and never came
-  back".
-- **An active day.** After you view a picture, search, open a folder, or add
-  pictures, Pictogrep records at most one anonymous active day. Offline days
-  stay queued locally and are retried later.
-
-Both contain only the UUID, a calendar date, the Pictogrep version, and the
-operating-system/CPU platform; pictures, filenames, searches, folders, account
-details, and IP addresses are not stored with either.
-
-## Configuration
-
-Pictogrep also works without the Settings menu. Its user-editable configuration
-file is:
-
-```text
-~/.config/pictogrep/config.json
-```
-
-Set `PICTOGREP_CONFIG` to use a different file. The file is created on first
-run, and the Settings menu edits this same file. For example:
-
-```json
-{
-  "language": "en",
-  "browser": {
-    "thumbnailSize": "medium",
-    "showFilenames": false,
-    "homeOrder": "random"
-  },
-  "indexing": {
-    "automatic": true
-  },
-  "plugins": {
-    "wikimedia": false,
-    "calendar": false,
-    "sidebar": false,
-    "vim": false,
-    "commandPalette": false,
-    "pinterest": true
-  }
-}
-```
-
-Pictogrep always keeps imported originals unchanged. High-quality browsing
-previews are generated in its disposable cache and can be rebuilt at any time.
-
-Run `pictogrep paths` to print the active configuration path.
-
-Link imports can also run from scripts without opening the web interface:
+A integração do mecanismo de importação do Pinterest pode precisar de Python 3.10 ou mais recente e `curl_cffi`:
 
 ```bash
-pictogrep import-link URL --mode new --progress json --timeout 10m
+python3 -m venv .venv
+.venv/bin/pip install 'curl_cffi>=0.11'
 ```
 
-Use `pictogrep import-link --help` for folder, size, duplicate, backfill, and
-follow options. `--progress none` produces stable summary output, while
-`--progress json` emits machine-readable progress and results.
+## Créditos e licença
 
-## Build From Source
-
-Development requires Go 1.22 or newer. The built application does not.
-
-```bash
-git clone https://github.com/tiagohierath/pictogrep.git
-cd pictogrep
-go test ./...
-go build .
-./pictogrep
-```
-
-Nix users can build and run the same standalone application with:
-
-```bash
-nix run github:tiagohierath/pictogrep
-```
-
-Useful development commands are `pictogrep doctor`, `pictogrep paths`, and
-`pictogrep web --no-open`. Run `pictogrep --help` for the complete list.
-
-### The license signing key
-
-Installed plugins that declare `"paid": true` in their manifest are unlocked by
-an Ed25519-signed license file, verified once when it is imported and then
-never checked again. `license.go` holds the public half of that key in
-`shippedLicensePublicKey`.
-
-The value committed here is a placeholder whose private half was generated and
-thrown away, so no license verifies against a stock build. Anyone shipping paid
-plugins has to generate a keypair, paste the public half into that constant,
-and keep the private half wherever licenses are issued. It never belongs in
-this repository or in a release. The format of a license and the few lines that
-sign one are documented at the top of `license.go`.
-
-Rotating the key is safe for people who already imported a license: their
-unlock is a stored boolean under `installedPlugins` in the config file, and
-nothing re-reads the license that produced it.
-
-## Roadmap
-
-- [x] Subfolders and folder structure visualizer
-- [x] Similar images below an opened image
-- [x] Optional plugin-style sources without expanding the local image library
-- [x] Portuguese translation
-- [ ] Japanese and German translations
-
-## License
-
-Pictogrep is available under the [MIT License](LICENSE).
+Este projeto deriva do Pictogrep. O código mantém os avisos de autoria e a licença MIT original em [`LICENSE`](LICENSE). As alterações deste fork são voltadas ao uso pessoal e podem mudar.
