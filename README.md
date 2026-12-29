@@ -1,38 +1,38 @@
 # LarpGrep
 
-Um fork pessoal do [Pictogrep](https://github.com/tiagohierath/pictogrep) para organizar e encontrar imagens numa biblioteca local.
+A personal fork of [Pictogrep](https://github.com/tiagohierath/pictogrep) for collecting and organizing visual references in a local image library.
 
-Reuni aqui coisas que achei interessantes para o meu uso pessoal, no meu setup de desenho. É um projeto independente e experimental, não uma versão oficial do Pictogrep.
+I brought together features I found useful for my personal day-to-day use and drawing setup. This is an independent, experimental project, not an official Pictogrep release.
 
-## Telas
+## Screenshots
 
-As capturas abaixo foram feitas com uma biblioteca de demonstração vazia. Não incluem imagens pessoais nem conteúdo adulto; por isso, mostram a interface, não uma coleção preenchida.
+These screenshots use an empty demo library. They contain no personal or adult images, so they show the interface rather than a populated collection.
 
-| PC | Celular Android |
+| Desktop | Android phone |
 | --- | --- |
-| ![Interface do LarpGrep no PC](larpgrep-desktop-empty-library.png) | ![Interface do LarpGrep no celular](larpgrep-mobile-empty-library.png) |
+| ![LarpGrep desktop interface](larpgrep-desktop-empty-library.png) | ![LarpGrep mobile interface](larpgrep-mobile-empty-library.png) |
 
-## O que faz
+## Features
 
-- Organiza imagens locais em biblioteca e pastas, com busca por nome e por significado visual.
-- Abre imagens num visualizador com imagens semelhantes e permite montar storyboards.
-- Inclui ferramentas de Pinterest e uma extensão para enviar imagens ou páginas compatíveis ao app do PC.
-- Traz uma interface web responsiva e um portal local para consultar a biblioteca, baixar imagens, enviar várias imagens e organizar coleções pelo celular.
+- Organize local images into a library and folders, with filename and visual search.
+- View images with similar references and arrange storyboards.
+- Use Pinterest tools and a browser extension to send supported images or pages to the PC app.
+- Open the responsive mobile web portal to browse and download library images, upload images, and organize collections from a phone.
 
 ## Downloads
 
-Os arquivos de teste estão na página de [releases do LarpGrep](https://github.com/dopaminex2/LarpGrep/releases). Esta primeira compilação é de prévia para Linux x86-64. **Ainda não há APK Android nem instalador para Windows.** No celular, o cliente atual é o portal no navegador Android.
+Get the preview files from [LarpGrep Releases](https://github.com/dopaminex2/LarpGrep/releases). The first preview includes Linux x86-64, the browser extension, and a source snapshot. **There is no Android APK or Windows installer yet.** On Android, the current client is the web portal in the browser.
 
-## Instalar no Linux
+## Install on Linux
 
-1. Baixe `larpgrep-linux-amd64.tar.gz` e `larpgrep-linux-amd64.tar.gz.sha256` na release.
-2. Na pasta dos downloads, confira o checksum:
+1. Download `larpgrep-linux-amd64.tar.gz` and `larpgrep-linux-amd64.tar.gz.sha256` from the release.
+2. In your downloads folder, verify the checksum:
 
    ```bash
    sha256sum -c larpgrep-linux-amd64.tar.gz.sha256
    ```
 
-3. Extraia o app para uma pasta permanente e crie os atalhos:
+3. Extract the app to a permanent folder and create desktop shortcuts:
 
    ```bash
    mkdir -p "$HOME/.local/opt/larpgrep"
@@ -40,48 +40,48 @@ Os arquivos de teste estão na página de [releases do LarpGrep](https://github.
    "$HOME/.local/opt/larpgrep/larpgrep-linux-amd64" install-desktop
    ```
 
-4. Abra **LarpGrep** no menu de aplicativos. O primeiro início pode baixar o modelo de busca por imagem; a busca por nome funciona sem ele.
+4. Open **LarpGrep** from your applications menu. The first launch may download the visual search model; filename search works without it.
 
-Este pacote é para Linux x86-64 (a maioria dos PCs Intel e AMD). Mantenha o arquivo na pasta permanente porque os atalhos apontam para ele.
+This archive is for 64-bit Linux on most Intel and AMD PCs. Keep the executable in the permanent folder because the shortcuts point to it.
 
-## Instalar a extensão do navegador
+## Install the browser extension
 
-1. Baixe e extraia `LarpGrep-browser-extension-0.2.1.zip` para uma pasta permanente.
-2. Abra `chrome://extensions`, `brave://extensions`, `edge://extensions` ou `vivaldi://extensions`.
-3. Ative o **Modo do desenvolvedor**, clique em **Carregar sem compactação** e selecione a pasta extraída.
-4. Deixe o LarpGrep aberto no PC. Clique com o botão direito numa imagem ou página compatível e escolha **Enviar para LarpGrep**.
+1. Download and extract `LarpGrep-browser-extension-0.2.1.zip` to a permanent folder.
+2. Open `chrome://extensions`, `brave://extensions`, `edge://extensions`, or `vivaldi://extensions`.
+3. Turn on **Developer mode**, choose **Load unpacked**, and select the extracted extension folder.
+4. Keep LarpGrep running on the PC. Right-click a supported image or page and choose **Send to LarpGrep**.
 
-## Usar no Android
+## Use on Android
 
-O Poco X7 Pro pode usar o portal no navegador, sem APK. O portal ainda precisa de HTTPS com certificado confiável para o endereço do PC; o QR não instala nem aprova certificados. Não encaminhe a porta do portal no roteador.
+The Poco X7 Pro can use the web portal without an APK. The portal still needs HTTPS with a certificate trusted by Android for the PC address. The QR code cannot install or approve certificates. Do not forward the portal port on your router.
 
-1. Conecte o celular e o PC à mesma rede Wi-Fi.
-2. Configure o HTTPS no PC conforme [`docs/mobile-portal.md`](docs/mobile-portal.md). O certificado deve corresponder ao endereço usado e ser confiável pelo Android.
-3. No app do PC, abra **Abrir biblioteca no celular** e escolha **Gerar QR**.
-4. Leia o QR com a câmera do celular e abra o endereço no navegador. O QR é de uso único e expira em três minutos.
+1. Connect the phone and PC to the same Wi-Fi network.
+2. Configure HTTPS on the PC using [`docs/mobile-portal.md`](docs/mobile-portal.md). The certificate must match the address and be trusted by Android.
+3. In the PC app, open **Open library on phone** and choose **Generate QR**.
+4. Scan the QR with the phone camera and open the address in the browser. The QR can be used once and expires after three minutes.
 
-No portal, dá para navegar e baixar imagens, criar ou renomear coleções, e enviar várias imagens do celular. **Encerrar acesso** no PC revoga a sessão.
+The portal lets you browse and download images, create or rename collections, and upload multiple images from the phone. **End access** on the PC revokes the session.
 
-## Extensão e cliente
+## The app, extension, and mobile client
 
-O programa Go no PC mantém a biblioteca, os downloads, as pastas, a busca e os storyboards. A extensão do navegador tem opções de clique direito para mandar imagens e páginas ao LarpGrep local. O portal do celular é uma interface web pareada por QR; ele não é um aplicativo Android instalado.
+The Go app on the PC manages the library, downloads, folders, search, and storyboards. The browser extension adds right-click actions for sending images and supported pages to the local app. The phone portal is a web interface paired by QR; it is not an installed Android app.
 
-## Rodar a partir do código
+## Build from source
 
-Requer Go 1.25 ou mais recente:
+Requires Go 1.25 or newer:
 
 ```bash
 go build -o larpgrep .
 ./larpgrep web
 ```
 
-A integração do mecanismo de importação do Pinterest pode precisar de Python 3.10 ou mais recente e `curl_cffi`:
+The Pinterest import engine may also need Python 3.10 or newer and `curl_cffi`:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install 'curl_cffi>=0.11'
 ```
 
-## Créditos e licença
+## Credits and license
 
-Este projeto deriva do Pictogrep. O código mantém os avisos de autoria e a licença MIT original em [`LICENSE`](LICENSE). As alterações deste fork são voltadas ao uso pessoal e podem mudar.
+This project is derived from Pictogrep. Keep the original copyright notices and MIT license in [`LICENSE`](LICENSE). Changes in this fork are for personal use and may change.
